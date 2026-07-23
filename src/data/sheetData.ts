@@ -2,6 +2,34 @@ import { SheetDepartment } from '../types';
 
 export const initialSheetData: SheetDepartment[] = [
   {
+    id: "proj_hardicart",
+    name: "Hardicart Project",
+    channel: "eCommerce & Store Ops",
+    topics: [
+      {
+        id: "hardicart-task-1",
+        topic: "Supplier Integration & Inventory Automation",
+        scheduledDate: "6/5",
+        isCompleted: true,
+        status: "Completed"
+      },
+      {
+        id: "hardicart-task-2",
+        topic: "Order Processing & Shipping Rate Rules",
+        scheduledDate: "6/6",
+        isCompleted: false,
+        status: "Pending"
+      },
+      {
+        id: "hardicart-task-3",
+        topic: "Product Feed & Catalog Sync Engine",
+        scheduledDate: "6/7",
+        isCompleted: false,
+        status: "Pending"
+      }
+    ]
+  },
+  {
     id: "ai-earning-ltd",
     name: "AI Earining Ltd",
     channel: "AI Earining Ltd",
@@ -24,6 +52,27 @@ export const initialSheetData: SheetDepartment[] = [
         id: "ai-earning-ltd-task-4",
         topic: "Content Monetization & Ad Revenue Blueprint",
         scheduledDate: "6/7",
+        isCompleted: false,
+        status: "Pending"
+      }
+    ]
+  },
+  {
+    id: "proj_peshadari",
+    name: "Peshadari Project",
+    channel: "Peshadari Media",
+    topics: [
+      {
+        id: "peshadari-task-1",
+        topic: "Peshadari Channel Strategy & Media Content Plan",
+        scheduledDate: "6/5",
+        isCompleted: true,
+        status: "Completed"
+      },
+      {
+        id: "peshadari-task-2",
+        topic: "Professional Career Guidance & Skill Video Series",
+        scheduledDate: "6/6",
         isCompleted: false,
         status: "Pending"
       }

@@ -16,6 +16,7 @@ import { AgentApprovalConsole } from './components/AgentApprovalConsole';
 import { ProjectDetailView } from './components/ProjectDetailView';
 import { DatabaseDiagnosticsStudio } from './components/DatabaseDiagnosticsStudio';
 import { CredentialsVaultStudio } from './components/CredentialsVaultStudio';
+import { RcSupplierListStudio } from './components/RcSupplierListStudio';
 import { FinancePage } from './components/finance/FinancePage';
 import { MyLifePage } from './components/mylife/MyLifePage';
 import { CommandCenterPage } from './components/commandcenter/CommandCenterPage';
@@ -541,7 +542,7 @@ export default function App() {
       />
 
       {/* Main App Container */}
-      <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
+      <div className="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row min-h-0 md:overflow-hidden">
         {/* Navigation Sidebar */}
         <Sidebar
           activeTab={activeTab}
@@ -554,7 +555,7 @@ export default function App() {
         />
 
         {/* Dynamic Workspace Panel */}
-        <main id="main-content-workspace" className="flex-1 p-4 md:p-6 overflow-y-auto">
+        <main id="main-content-workspace" className="flex-1 p-1 md:p-1.5 overflow-y-auto md:max-h-[calc(100vh-42px)]">
           {activeTab === 'agent_approvals' && (
             <AgentApprovalConsole
               agents={agents}
@@ -619,9 +620,33 @@ export default function App() {
             />
           )}
 
+          {activeTab === 'proj_hardicart' && (
+            <ProjectDetailView
+              projectId="proj_hardicart"
+              departments={departments}
+              agents={agents}
+              brands={brands}
+              posts={socialPosts}
+              onToggleTopicStatus={handleToggleTopicStatus}
+              onRefreshSheetData={handleRefreshSheetData}
+            />
+          )}
+
           {activeTab === 'proj_ai_earning' && (
             <ProjectDetailView
               projectId="ai-earning-ltd"
+              departments={departments}
+              agents={agents}
+              brands={brands}
+              posts={socialPosts}
+              onToggleTopicStatus={handleToggleTopicStatus}
+              onRefreshSheetData={handleRefreshSheetData}
+            />
+          )}
+
+          {activeTab === 'proj_peshadari' && (
+            <ProjectDetailView
+              projectId="proj_peshadari"
               departments={departments}
               agents={agents}
               brands={brands}
@@ -703,6 +728,16 @@ export default function App() {
               onAddSupplier={handleAddSupplier}
               onUpdateSupplierStatus={handleUpdateSupplierStatus}
               onDraftFollowUpEmail={(sup) => {
+                setActiveTab('emails');
+              }}
+            />
+          )}
+
+          {activeTab === 'rc_supplier_list' && (
+            <RcSupplierListStudio
+              activeSubTab={activeSubTab}
+              onSubTabChange={setActiveSubTab}
+              onDraftEmail={(email) => {
                 setActiveTab('emails');
               }}
             />
