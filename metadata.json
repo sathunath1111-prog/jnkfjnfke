@@ -1,0 +1,6 @@
+{
+  "name": "IDSOFT AI BUSINESS MANAGER",
+  "description": "IDSOFT AI BUSINESS MANAGER - Comprehensive AI Business Management platform with Google Sheets integration, brand multi-project workspaces, agent orchestration, and MySQL database management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
